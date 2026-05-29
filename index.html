@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillMap AI — Skill Gap Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- FORM SCREEN -->
+    <div class="screen active" id="s-form">
+      <header>
+        <h1>SkillMap AI</h1>
+        <p>AI-powered skill gap analysis for placement readiness</p>
+      </header>
+      <div class="card">
+        <h2>Your Profile</h2>
+        <div class="row2">
+          <div class="field"><label>Full name</label><input id="f-name" placeholder="e.g. Arjun Kumar"></div>
+          <div class="field"><label>Branch & year</label><input id="f-branch" placeholder="e.g. B.Tech CSE, 3rd year"></div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Target domain</label>
+            <select id="f-domain">
+              <option>Data Science / ML</option>
+              <option>Full Stack Web Dev</option>
+              <option>Backend / DevOps</option>
+              <option>Android / Mobile Dev</option>
+              <option>Cybersecurity</option>
+              <option>Cloud Computing</option>
+            </select>
+          </div>
+          <div class="field"><label>CGPA</label><input id="f-cgpa" type="number" step="0.1" placeholder="e.g. 8.2"></div>
+        </div>
+        <div class="field"><label>Skills you know</label><input id="f-skills" placeholder="Python, SQL, React, Git..."></div>
+        <div class="field"><label>Projects</label><textarea id="f-projects" placeholder="Describe 1-3 projects briefly..."></textarea></div>
+        <div class="row2">
+          <div class="field"><label>Certifications</label><input id="f-certs" placeholder="Google Data Analytics, AWS..."></div>
+          <div class="field"><label>Coding activity</label><input id="f-coding" placeholder="LeetCode 1400, Codeforces 1200"></div>
+        </div>
+        <div class="field"><label>Experience</label><input id="f-exp" placeholder="Internship details or 'none'"></div>
+        <button class="btn-primary" onclick="submitProfile()">Analyze my skill gap →</button>
+      </div>
+    </div>
+
+    <!-- LOADING SCREEN -->
+    <div class="screen" id="s-loading">
+      <div class="loading-box">
+        <div class="spinner"></div>
+        <p id="loading-msg">Analyzing your profile...</p>
+      </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div class="screen" id="s-result">
+      <header>
+        <div>
+          <h1 id="r-name">—</h1>
+          <p id="r-meta">—</p>
+        </div>
+        <button onclick="goBack()">← Re-analyze</button>
+      </header>
+      <div class="metrics-row">
+        <div class="metric"><div class="metric-label">Readiness</div><div class="metric-value" id="r-score">—</div></div>
+        <div class="metric"><div class="metric-label">Gaps found</div><div class="metric-value" id="r-gaps">—</div></div>
+        <div class="metric"><div class="metric-label">Best role fit</div><div class="metric-value" id="r-role">—</div></div>
+        <div class="metric"><div class="metric-label">Weeks to ready</div><div class="metric-value" id="r-time">—</div></div>
+      </div>
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab(this,'t-overview')">Overview</button>
+        <button class="tab" onclick="switchTab(this,'t-gaps')">Gaps</button>
+        <button class="tab" onclick="switchTab(this,'t-plan')">Learning plan</button>
+        <button class="tab" onclick="switchTab(this,'t-roadmap')">Roadmap</button>
+        <button class="tab" onclick="switchTab(this,'t-certs')">Certifications</button>
+      </div>
+      <div class="tab-content active" id="t-overview">
+        <div class="card"><h3>Domain performance</h3><div id="r-domain-bars"></div></div>
+        <div class="card"><h3>Skill tags</h3><div id="r-gap-tags"></div><p id="r-summary"></p></div>
+      </div>
+      <div class="tab-content" id="t-gaps">
+        <div class="card"><h3>Critical gaps</h3><div id="r-critical-gaps"></div></div>
+        <div class="card"><h3>Weak areas</h3><div id="r-weak-gaps"></div></div>
+      </div>
+      <div class="tab-content" id="t-plan">
+        <div class="card"><h3>Personalized learning plan</h3><div id="r-recs"></div></div>
+      </div>
+      <div class="tab-content" id="t-roadmap">
+        <div class="card"><h3>Placement roadmap</h3><div id="r-roadmap"></div></div>
+      </div>
+      <div class="tab-content" id="t-certs">
+        <div class="card"><h3>Recommended certifications</h3><div class="certs-grid" id="r-certs"></div></div>
+      </div>
+    </div>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
